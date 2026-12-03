@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZwE Hosting - Python Telegram Bot Hosting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Noto+Sans+Myanmar:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14213d; --paper:#f5f8fc; --card:#ffffff; --line:#d5deeb;
+  --slate:#566784; --tg:#1b8fd0; --py:#ffd43b; --ok:#13795b; --bad:#b3261e;
+  --on-ink:#eaf1fb;
+  --head:"Bricolage Grotesque","Noto Sans Myanmar",system-ui,sans-serif;
+  --body:"Noto Sans Myanmar","Padauk",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{--ink:#eaf1fb; --paper:#0f1626; --card:#18223a; --line:#2b3a5a; --slate:#9db0cf; --tg:#59b8ee; --ok:#4cc9a0; --bad:#ff8a80; --on-ink:#0f1626;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.85;font-size:16px}
+a{color:var(--tg)}
+:focus-visible{outline:3px solid var(--tg);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--head);font-weight:800;font-size:22px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--tg) 50%,var(--py) 50%);display:inline-block}
+nav a{margin-left:20px;text-decoration:none;color:var(--slate);font-size:15px}
+nav a:hover{color:var(--ink)}
+
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1.25;margin:0 0 18px;letter-spacing:-.02em}
+.lead{color:var(--slate);font-size:18px;max-width:34em;margin:0 0 24px}
+.versions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.versions li{font-family:var(--mono);font-size:14px;padding:2px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.versions li.on{background:var(--py);border-color:var(--py);color:#14213d}
+.term{background:#0e1730;color:#cfe3ff;border-radius:12px;padding:16px 18px;font-family:var(--mono);font-size:13.5px;line-height:1.7;max-width:34em;min-height:128px}
+.term .g{color:#6fe0b0}.term .y{color:#ffd43b}.term .d{color:#7f93b8}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.panel h2{font-family:var(--head);margin:0 0 4px;font-size:24px}
+.panel p.sub{margin:0 0 18px;color:var(--slate);font-size:14px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+textarea{font-family:var(--mono);font-size:13px;min-height:84px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:13px;color:var(--slate);margin:4px 0 0}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;font-size:14px}
+button:hover{border-color:var(--tg)}
+button.primary{background:var(--ink);color:var(--on-ink);border-color:var(--ink);font-weight:600;padding:11px 20px;width:100%;margin-top:20px;font-size:16px}
+button.primary:disabled{opacity:.6;cursor:wait}
+button.danger{color:var(--bad)}
+
+section.bots{padding:32px 0 56px}
+section.bots h2,section.feat h2{font-family:var(--head);font-size:28px;margin:0 0 6px}
+.banner{display:none;margin:12px 0;padding:10px 14px;border-radius:8px;background:var(--py);color:#14213d;font-size:14px}
+.banner.show{display:block}
+.keybar{display:flex;gap:8px;align-items:center;margin:12px 0 20px;flex-wrap:wrap}
+.keybar input{max-width:280px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:middle}
+th{font-weight:600;color:var(--slate);font-size:13px}
+tr:last-child td{border-bottom:0}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--slate)}
+.st.running{color:var(--ok)}.st.running::before{background:var(--ok)}
+.st.stopped::before{background:var(--bad)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.empty{padding:28px;text-align:center;color:var(--slate);background:var(--card);border:1px dashed var(--line);border-radius:12px}
+
+section.feat{padding:8px 0 56px;border-top:1px solid var(--line)}
+.feat dl{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:24px 0 0}
+.feat dt{font-weight:600;margin-bottom:4px}
+.feat dd{margin:0;color:var(--slate);font-size:15px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--slate);font-size:14px}
+
+dialog{border:1px solid var(--line);border-radius:12px;background:#0e1730;color:#cfe3ff;width:min(720px,94vw);padding:0}
+dialog::backdrop{background:rgba(5,10,25,.6)}
+dialog header{border-color:#2a3a63;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;color:#fff}
+dialog header button{background:transparent;color:#fff;border-color:#2a3a63}
+dialog pre{margin:0;padding:16px;max-height:60vh;overflow:auto;font-family:var(--mono);font-size:12.5px;white-space:pre-wrap;word-break:break-word}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .feat dl{grid-template-columns:1fr}
+  nav{display:none}
+  .row{grid-template-columns:1fr}
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{padding:10px 4px;border-bottom:1px solid var(--line)}
+  td{border:0;padding:4px 14px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .cursor{animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo"><i aria-hidden="true"></i>ZwE Hosting</div>
+    <nav><a href="#deploy">Deploy</a><a href="#bots">ကျွန်ုပ်၏ Bot များ</a><a href="#features">လုပ်ဆောင်ချက်</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="deploy">
+  <div class="wrap">
+    <div>
+      <h1>သင့် Telegram Bot ကို ၂၄ နာရီ Run ထားပါ</h1>
+      <p class="lead">ဖိုင်တင်ပါ၊ Python ဗားရှင်းရွေးပါ၊ Deploy နှိပ်ပါ။ သုံးချင်တဲ့ Module အားလုံးကို requirements.txt ကနေ အလိုအလျောက် Install လုပ်ပေးပါတယ်။</p>
+      <ul class="versions" id="verList" aria-label="ထောက်ပံ့သော Python ဗားရှင်းများ"></ul>
+      <div class="term" id="term" aria-hidden="true"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Bot အသစ် Deploy လုပ်ရန်</h2>
+      <p class="sub">@BotFather က ရတဲ့ Token နဲ့ သင့် Python ဖိုင်ကို ထည့်ပါ။</p>
+      <form id="deployForm" onsubmit="return false">
+        <label for="f-name">Bot နာမည်</label>
+        <input id="f-name" required pattern="[A-Za-z0-9_\-]{2,32}" placeholder="my_shop_bot">
+        <p class="hint">English စာလုံး၊ ဂဏန်း၊ _ နဲ့ - သာ သုံးပါ။</p>
+
+        <label for="f-token">Bot Token</label>
+        <input id="f-token" required autocomplete="off" placeholder="123456789:AA...">
+
+        <div class="row">
+          <div>
+            <label for="f-py">Python ဗားရှင်း</label>
+            <select id="f-py"></select>
+          </div>
+          <div>
+            <label for="f-main">Main ဖိုင်</label>
+            <input id="f-main" value="main.py" pattern="[A-Za-z0-9_./\-]+\.py" required>
+          </div>
+        </div>
+
+        <label for="f-file">Bot ဖိုင် (.py သို့မဟုတ် .zip)</label>
+        <input id="f-file" type="file" accept=".py,.zip" required>
+
+        <label for="f-req">requirements.txt</label>
+        <textarea id="f-req" placeholder="python-telegram-bot==21.6&#10;requests&#10;aiohttp"></textarea>
+        <p class="hint">Module တစ်ခုကို တစ်လိုင်းစီ ရေးပါ။ PyPI မှာရှိသမျှ အားလုံး သုံးလို့ရပါတယ်။ Bot က <code>BOT_TOKEN</code> environment variable နဲ့ Token ကို ဖတ်နိုင်ပါတယ်။</p>
+
+        <button class="primary" id="deployBtn" type="submit">Deploy လုပ်မယ်</button>
+        <p class="hint" id="deployMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="bots" id="bots">
+  <div class="wrap">
+    <h2>ကျွန်ုပ်၏ Bot များ</h2>
+    <div class="banner" id="demoBanner">Server နဲ့ ချိတ်ဆက်လို့မရသေးလို့ Demo မုဒ်နဲ့ ပြနေပါတယ်။ server.py ကို Run ပြီးရင် ဒီစာမျက်နှာကို Refresh လုပ်ပါ။</div>
+    <div class="keybar">
+      <label for="apiKey" style="margin:0">API Key</label>
+      <input id="apiKey" type="password" placeholder="ZWE_ADMIN_KEY" autocomplete="off">
+      <button id="saveKey" type="button">Bot စာရင်း ယူမယ်</button>
+    </div>
+    <div id="botBox"></div>
+  </div>
+</section>
+
+<section class="feat" id="features">
+  <div class="wrap">
+    <h2>ZwE Hosting ဘာတွေ ပါလဲ</h2>
+    <dl>
+      <div><dt>Python 3.8 မှ 3.13 အထိ</dt><dd>Bot တစ်ခုချင်းစီအတွက် ကိုယ်လိုချင်တဲ့ ဗားရှင်းကို ရွေးလို့ရပါတယ်။</dd></div>
+      <div><dt>Module အကန့်အသတ်မရှိ</dt><dd>requirements.txt ထဲက Module တွေကို Bot စတင်ချိန်မှာ pip နဲ့ Install လုပ်ပါတယ်။</dd></div>
+      <div><dt>Log ကြည့်လို့ရ</dt><dd>Error ဖြစ်ရင် Logs ခလုတ်နှိပ်ပြီး Bot ရဲ့ Output ကို တိုက်ရိုက်ကြည့်ပါ။</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">ZwE Hosting</div></footer>
+
+<dialog id="logDlg" aria-label="Bot logs">
+  <header><strong id="logTitle">Logs</strong><button id="logClose" type="button">ပိတ်မယ်</button></header>
+  <pre id="logBody"></pre>
+</dialog>
+
+<script>
+const VERSIONS = ["3.8","3.9","3.10","3.11","3.12","3.13"];
+const API_BASE = "";            // Backend မတူညီတဲ့ domain မှာဆိုရင် ဒီမှာ ထည့်ပါ ဥပမာ "https://api.example.com"
+let demo = false, apiKey = "", bots = [];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- Python version UI ---------- */
+$("verList").innerHTML = VERSIONS.map((v,i) => `<li class="${i===VERSIONS.length-2?'on':''}">Python ${v}</li>`).join("");
+$("f-py").innerHTML = VERSIONS.slice().reverse().map(v => `<option value="${v}" ${v==="3.12"?"selected":""}>Python ${v}</option>`).join("");
+
+/* ---------- Terminal preview ---------- */
+(function(){
+  const lines = [
+    '<span class="d">$</span> zwe deploy my_shop_bot',
+    '<span class="d">image</span> python:3.12-slim',
+    '<span class="d">pip</span> install -r requirements.txt',
+    '<span class="g">ok</span> python-telegram-bot installed',
+    '<span class="g">ok</span> bot is polling <span class="cursor y">_</span>'
+  ];
+  const t = $("term"); let i = 0;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { t.innerHTML = lines.join("<br>"); return; }
+  (function next(){ if (i < lines.length) { t.innerHTML = lines.slice(0, ++i).join("<br>"); setTimeout(next, 900); } })();
+})();
+
+/* ---------- API layer (falls back to demo mode) ---------- */
+async function api(path, opts = {}) {
+  if (demo) return demoApi(path, opts);
+  try {
+    const r = await fetch(API_BASE + path, { ...opts, headers: { "X-API-Key": apiKey, ...(opts.headers || {}) } });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || r.statusText);
+    return data;
+  } catch (e) {
+    if (e instanceof TypeError) { demo = true; $("demoBanner").classList.add("show"); return demoApi(path, opts); }
+    throw e;
+  }
+}
+
+let demoBots = [], demoId = 1;
+function demoApi(path, opts) {
+  const m = path.match(/^\/api\/bots(?:\/(\d+))?(?:\/(\w+))?/);
+  const id = m && m[1] ? +m[1] : null, act = m && m[2];
+  const method = opts.method || "GET";
+  const find = () => demoBots.find(b => b.id === id);
+  if (!id && method === "GET") return { bots: demoBots };
+  if (!id && method === "POST") {
+    const f = opts.body;
+    const b = { id: demoId++, name: f.get("name"), python: f.get("python"), main: f.get("main"), status: "running",
+      logs: [`Pulling python:${f.get("python")}-slim`, "pip install -r requirements.txt", "Successfully installed all packages", "Bot started (demo)"] };
+    demoBots.push(b); return { bot: b };
+  }
+  if (id && method === "DELETE") { demoBots = demoBots.filter(b => b.id !== id); return { ok: true }; }
+  if (id && act === "logs") return { logs: find().logs.join("\n") };
+  if (id && act) { const b = find(); b.status = act === "stop" ? "stopped" : "running"; b.logs.push(`${act} ok (demo)`); return { bot: b }; }
+}
+
+/* ---------- Bot list ---------- */
+async function loadBots() {
+  try { bots = (await api("/api/bots")).bots; } catch (e) { $("botBox").innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  render();
+}
+function render() {
+  if (!bots.length) { $("botBox").innerHTML = '<div class="empty">Bot မရှိသေးပါ။ အပေါ်က Form ကို ဖြည့်ပြီး ပထမဆုံး Bot ကို Deploy လုပ်ပါ။</div>'; return; }
+  $("botBox").innerHTML = `<table><thead><tr><th>နာမည်</th><th>Python</th><th>အခြေအနေ</th><th></th></tr></thead><tbody>` +
+    bots.map(b => `<tr>
+      <td><strong>${esc(b.name)}</strong></td>
+      <td>${esc(b.python)}</td>
+      <td><span class="st ${b.status === "running" ? "running" : "stopped"}">${b.status === "running" ? "Running" : "Stopped"}</span></td>
+      <td><div class="acts">
+        <button data-a="${b.status === "running" ? "stop" : "start"}" data-id="${b.id}">${b.status === "running" ? "ရပ်မယ်" : "စမယ်"}</button>
+        <button data-a="restart" data-id="${b.id}">Restart</button>
+        <button data-a="logs" data-id="${b.id}" data-n="${esc(b.name)}">Logs</button>
+        <button class="danger" data-a="delete" data-id="${b.id}">ဖျက်မယ်</button>
+      </div></td></tr>`).join("") + `</tbody></table>`;
+}
+$("botBox").addEventListener("click", async e => {
+  const btn = e.target.closest("button[data-a]"); if (!btn) return;
+  const { a, id, n } = btn.dataset;
+  try {
+    if (a === "logs") {
+      const d = await api(`/api/bots/${id}/logs`);
+      $("logTitle").textContent = n + " - Logs"; $("logBody").textContent = d.logs || "(Log မရှိသေးပါ)"; $("logDlg").showModal(); return;
+    }
+    if (a === "delete") { if (!confirm("ဒီ Bot ကို အပြီးတိုင် ဖျက်မလား။")) return; await api(`/api/bots/${id}`, { method: "DELETE" }); }
+    else await api(`/api/bots/${id}/${a}`, { method: "POST" });
+    loadBots();
+  } catch (err) { alert(err.message); }
+});
+$("logClose").onclick = () => $("logDlg").close();
+$("saveKey").onclick = () => { apiKey = $("apiKey").value.trim(); loadBots(); };
+
+/* ---------- Deploy ---------- */
+$("deployForm").addEventListener("submit", async () => {
+  const form = $("deployForm");
+  if (!form.reportValidity()) return;
+  const fd = new FormData();
+  fd.append("name", $("f-name").value.trim());
+  fd.append("token", $("f-token").value.trim());
+  fd.append("python", $("f-py").value);
+  fd.append("main", $("f-main").value.trim());
+  fd.append("requirements", $("f-req").value);
+  fd.append("file", $("f-file").files[0]);
+  const btn = $("deployBtn"); btn.disabled = true; btn.textContent = "Deploy လုပ်နေပါတယ်...";
+  $("deployMsg").textContent = "";
+  try {
+    await api("/api/bots", { method: "POST", body: fd });
+    $("deployMsg").textContent = "Deploy အောင်မြင်ပါတယ်။ Module Install လုပ်နေတဲ့အတွက် စက္ကန့်အနည်းငယ် ကြာနိုင်ပါတယ်။ Logs မှာ ကြည့်ပါ။";
+    form.reset(); $("f-main").value = "main.py"; $("f-py").value = "3.12";
+    loadBots();
+    $("bots").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  } catch (err) { $("deployMsg").textContent = "မအောင်မြင်ပါ: " + err.message; }
+  btn.disabled = false; btn.textContent = "Deploy လုပ်မယ်";
+});
+
+loadBots();
+</script>
+</body>
+</html>
